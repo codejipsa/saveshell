@@ -1,5 +1,7 @@
 # SaveShell
 
+**tmux for Windows, with SSH, telnet and serial built in.** One exe, no WSL, no install.
+
 English | [한국어](README.ko.md)
 
 Keep Windows terminal sessions alive after the window closes, and pick up where you left off, even after a reboot.

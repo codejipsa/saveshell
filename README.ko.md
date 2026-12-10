@@ -1,5 +1,7 @@
 # SaveShell
 
+**Windows용 tmux. SSH·텔넷·시리얼 내장.** exe 하나, WSL 없이, 설치 없이.
+
 [English](README.md) | 한국어
 
 터미널 창을 닫아도 세션이 살아 있고, 재부팅한 뒤에도 하던 자리에서 이어서 작업할 수 있게 해주는 Windows 도구입니다.
