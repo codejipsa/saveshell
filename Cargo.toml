@@ -1,0 +1,59 @@
+[package]
+name = "saveshell"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+repository = "https://github.com/codejipsa/saveshell"
+description = "Keep Windows terminal sessions alive across window closes and pick up where you left off."
+
+[[bin]]
+name = "savesh"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+base64 = "0.22"
+chacha20poly1305 = "0.10"
+argon2 = { version = "0.5", features = ["std", "zeroize"] }
+password-hash = { version = "0.5", features = ["getrandom"] }
+clap = { version = "4", features = ["derive"] }
+portable-pty = "0.9"
+# 2026-12-10: ring instead of the default aws-lc-rs, which needs CMake and NASM to
+# build; every key exchange, cipher and key type is enabled, the legacy ones too,
+# because older network equipment only offers those
+russh = { version = "0.66", default-features = false, features = [
+    "ring", "flate2",
+    "cipher-aes-cbc", "cipher-aes-ctr", "cipher-aes-gcm", "cipher-3des",
+    "kex-dh", "kex-ecdh", "kex-mlkem", "kex-mlkem-nistp", "kex-sntrup",
+    "key-rsa", "key-dsa", "key-ecdsa", "key-mldsa", "key-encryption",
+    "hash-sha1",
+] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serialport = { version = "4", default-features = false }
+zeroize = { version = "1", features = ["serde"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "io-util", "sync", "time"] }
+vt100 = "0.15"
+windows-sys = { version = "0.59", features = [
+    "Wdk_System_Threading",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_Foundation",
+    "Win32_Globalization",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_Security_Cryptography",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Console",
+    "Win32_System_IO",
+    "Win32_System_JobObjects",
+    "Win32_System_Memory",
+    "Win32_System_Threading",
+] }
+
+[build-dependencies]
+winresource = "0.1"
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true

@@ -1,0 +1,4 @@
+# 2026-12-10: Link the C runtime statically so savesh.exe runs without the
+# Visual C++ Redistributable installed.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
